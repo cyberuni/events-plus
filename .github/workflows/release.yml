@@ -17,15 +17,3 @@ jobs:
       id-token: write
       contents: write
       pull-requests: write
-
-  docgen:
-    if: github.ref == 'refs/heads/main'
-    uses: repobuddy/.github/.github/workflows/pnpm-pages-deploy.yml@v2
-    needs: release
-    # It pushes the built docs to gh-pages with GITHUB_TOKEN.
-    permissions:
-      contents: write # push to gh-pages
-    with:
-      publish-dir: ./docs
-      build-command: pnpm build && pnpm build:doc
-      node-version: 26
